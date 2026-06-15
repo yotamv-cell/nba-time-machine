@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08142b">
+  <meta name="description" content="A visual, interactive journey through NBA history for curious young fans.">
+  <title>NBA Time Machine</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#story">Skip to the story</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="NBA Time Machine home">
+      <span class="brand-ball" aria-hidden="true"></span>
+      <span>NBA <strong>Time Machine</strong></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#story">Story</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">
+      <span aria-hidden="true">♪</span>
+      <span class="sound-label">Sounds off</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">20 moments · 130+ years · one amazing game</p>
+        <h1 id="hero-title">Travel through<br><span>NBA history.</span></h1>
+        <p class="hero-intro">From peach baskets to half-court threes, discover how basketball grew into a game played and loved around the world.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#story" id="startJourney">Start the journey <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#quiz">Take the challenge</a>
+        </div>
+        <div class="hero-progress" aria-label="Your story progress">
+          <span><strong id="heroProgressCount">0</strong> of 20 moments explored</span>
+          <div class="progress-track"><span id="heroProgressBar"></span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Basketball history photo collage">
+        <figure class="hero-photo hero-photo-main">
+          <img src="assets/images/15_michael_takes_flight.webp" alt="A player soaring toward the basket in a historical reenactment">
+        </figure>
+        <figure class="hero-photo hero-photo-small">
+          <img src="assets/images/01_a_new_winter_game.webp" alt="The first basketball game in a historical reenactment">
+        </figure>
+        <div class="hero-year-card">
+          <span>It began in</span>
+          <strong>1891</strong>
+        </div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="stat-ribbon" aria-label="Fast NBA history facts">
+      <article><strong>13</strong><span>original rules</span></article>
+      <article><strong>24</strong><span>seconds to shoot</span></article>
+      <article><strong>100</strong><span>points in one game</span></article>
+      <article><strong>11</strong><span>Russell championships</span></article>
+      <article><strong>6</strong><span>Chicago titles in the '90s</span></article>
+    </section>
+
+    <section class="story-section" id="story" aria-labelledby="story-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The photo story</p>
+          <h2 id="story-heading">One moment at a time</h2>
+        </div>
+        <p>Use the arrows, swipe the photo, or choose any moment from the timeline.</p>
+      </div>
+
+      <div class="story-shell">
+        <div class="story-visual" id="storyVisual">
+          <img id="storyImage" src="" alt="">
+          <div class="story-image-shade"></div>
+          <span class="reenactment-label">AI historical reenactment</span>
+          <span class="story-counter"><b id="storyNumber">01</b> / 20</span>
+          <button class="story-arrow story-arrow-prev" id="prevStory" type="button" aria-label="Previous moment">←</button>
+          <button class="story-arrow story-arrow-next" id="nextStory" type="button" aria-label="Next moment">→</button>
+        </div>
+
+        <article class="story-copy" aria-live="polite">
+          <div class="story-meta">
+            <span class="year-pill" id="storyYear"></span>
+            <span class="era-name" id="storyEra"></span>
+          </div>
+          <h3 id="storyTitle"></h3>
+          <p class="story-caption" id="storyCaption"></p>
+          <div class="why-card">
+            <span class="why-icon" aria-hidden="true">!</span>
+            <div>
+              <h4>Why it mattered</h4>
+              <p id="storyWhy"></p>
+            </div>
+          </div>
+          <div class="story-fact">
+            <span>Fast fact</span>
+            <p id="storyFact"></p>
+          </div>
+          <button class="mark-button" id="markExplored" type="button">
+            <span class="mark-icon" aria-hidden="true">✓</span>
+            <span class="mark-text">Mark as explored</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="timeline-section" id="timeline" aria-labelledby="timeline-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Choose your era</p>
+          <h2 id="timeline-heading">The full timeline</h2>
+        </div>
+        <p>Jump to any chapter. Your explored moments are saved on this device.</p>
+      </div>
+      <div class="era-filters" id="eraFilters" role="group" aria-label="Filter timeline by era">
+        <button class="era-filter active" type="button" data-era="all">All moments</button>
+        <button class="era-filter" type="button" data-era="Origins">Origins</button>
+        <button class="era-filter" type="button" data-era="Foundations">Foundations</button>
+        <button class="era-filter" type="button" data-era="Showtime">Showtime</button>
+        <button class="era-filter" type="button" data-era="Modern">Modern</button>
+      </div>
+      <div class="timeline-grid" id="timelineGrid"></div>
+    </section>
+
+    <section class="quiz-section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="quiz-intro">
+        <p class="eyebrow">Test your court vision</p>
+        <h2 id="quiz-heading">NBA history challenge</h2>
+        <p>Ten quick questions. Every answer includes an explanation, so a miss still teaches you something.</p>
+        <div class="quiz-score-card">
+          <span>Best score</span>
+          <strong><b id="bestScore">0</b>/10</strong>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-topline">
+          <span id="quizProgress">Question 1 of 10</span>
+          <span id="quizLiveScore">Score: 0</span>
+        </div>
+        <div class="quiz-progress"><span id="quizProgressBar"></span></div>
+        <p class="quiz-kicker" id="quizKicker"></p>
+        <h3 id="quizQuestion"></h3>
+        <div class="answer-grid" id="answerGrid"></div>
+        <div class="quiz-feedback" id="quizFeedback" hidden>
+          <strong id="feedbackTitle"></strong>
+          <p id="feedbackText"></p>
+        </div>
+        <button class="button button-primary quiz-next" id="nextQuestion" type="button" hidden>Next question →</button>
+      </div>
+
+      <div class="quiz-result" id="quizResult" hidden>
+        <div class="result-ball" aria-hidden="true">🏀</div>
+        <p class="eyebrow">Final score</p>
+        <h3><span id="finalScore">0</span>/10</h3>
+        <p id="resultMessage"></p>
+        <button class="button button-primary" id="restartQuiz" type="button">Play again</button>
+      </div>
+    </section>
+
+    <section class="glossary-section" aria-labelledby="glossary-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Talk like a fan</p>
+          <h2 id="glossary-heading">Basketball words to know</h2>
+        </div>
+      </div>
+      <div class="glossary-grid">
+        <article><span>01</span><h3>Dynasty</h3><p>A team that wins championships again and again over several years.</p></article>
+        <article><span>02</span><h3>Fast break</h3><p>A quick attack before the defense has time to get ready.</p></article>
+        <article><span>03</span><h3>Skyhook</h3><p>A high, sweeping one-handed shot made famous by Kareem Abdul-Jabbar.</p></article>
+        <article><span>04</span><h3>Three-pointer</h3><p>A basket worth three points because the shooter is behind the three-point line.</p></article>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div>
+        <p class="eyebrow">The next chapter</p>
+        <h2>History is still being made.</h2>
+        <p>Every new season adds fresh stars, ideas, and unforgettable moments. Maybe the next great basketball story begins at your local hoop.</p>
+      </div>
+      <a class="button button-light" href="#top">Back to the top ↑</a>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#story"><span aria-hidden="true">◉</span>Story</a>
+    <a href="#timeline"><span aria-hidden="true">⌁</span>Timeline</a>
+    <a href="#quiz"><span aria-hidden="true">?</span>Quiz</a>
+  </nav>
+
+  <footer>
+    <p><strong>NBA Time Machine</strong> is an independent educational project.</p>
+    <p>Images are AI-generated historical reenactments made with Z-Image, not archival photographs. NBA and team names are used for educational history.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

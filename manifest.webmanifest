@@ -1,0 +1,17 @@
+{
+  "name": "NBA Time Machine",
+  "short_name": "NBA History",
+  "description": "An interactive photo journey through NBA history.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08142b",
+  "theme_color": "#08142b",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
